@@ -1,0 +1,29 @@
+# pnj2k's C API as the viewer links it: pnj2k-capi from crates.io, built as a
+# static library by indra/cmake/Pnj2k.cmake. include/pnj2k.h, LICENSE-MIT and
+# LICENSE-APACHE are that crate's own files at the version pinned below.
+#
+# To move to a new version: set it below, copy include/pnj2k.h and the
+# licences from the new crate, and run `cargo update -p pnj2k-capi` here.
+[package]
+name = "pnj2k_libc"
+version = "0.1.0"
+publish = false
+description = "C API of the pnj2k JPEG 2000 codec, as the viewer links it"
+edition = "2024"
+rust-version = "1.89"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["staticlib"]
+
+[dependencies]
+pnj2k-capi = "=0.3.0"
+
+# A workspace of its own, with its own Cargo.lock.
+[workspace]
+
+# No LTO: a link that also takes another Rust static library (Velopack's)
+# would otherwise stop on duplicate standard-library symbols.
+[profile.release]
+codegen-units = 1
+lto = false

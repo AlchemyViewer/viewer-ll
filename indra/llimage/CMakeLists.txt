@@ -51,6 +51,8 @@ target_include_directories( llimage  INTERFACE   ${CMAKE_CURRENT_SOURCE_DIR})
 # Sort by high-level to low-level
 if (USE_KDU)
     target_link_libraries(llimage llkdu)
+elseif (USE_PNJ2K)
+    target_link_libraries(llimage llimagej2crs)
 else (USE_KDU)
     target_link_libraries(llimage llimagej2coj)
 endif (USE_KDU)

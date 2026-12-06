@@ -51,6 +51,7 @@ set(cmake_SOURCE_FILES
         OpenJPEG.cmake
         OpenSSL.cmake
         PNG.cmake
+        Pnj2k.cmake
         PluginAPI.cmake
         Prebuilt.cmake
         PulseAudio.cmake
